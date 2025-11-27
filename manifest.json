@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Kinray自动登录插件",
+  "version": "1.0",
+  "description": "自动登录Kinray网站并处理OTP验证码",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://kinrayweblink.cardinalhealth.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://kinrayweblink.cardinalhealth.com/login"],
+      "js": ["content.js"]
+    }
+  ]
+}
